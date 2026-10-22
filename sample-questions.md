@@ -8,34 +8,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Infrastructure as Code (IaC) with Terraform*
 
-**A new team member asks what "Infrastructure as Code" actually means. Which description is most accurate?** Choose one.
+**A new team member asks what "Infrastructure as Code" means in practice. Which description is most accurate?** Choose one.
 
-- **a.** Storing screenshots and diagrams of the current infrastructure in a Git repository
-- **b.** Defining and managing infrastructure in machine-readable definition files that can be versioned, reviewed, and executed repeatedly
-- **c.** Using a cloud provider's web console with a documented runbook so every engineer clicks the same buttons
-- **d.** Writing application source code that runs directly on cloud servers
+- **a.** Following a version-controlled runbook so each engineer performs the same console steps in the same order
+- **b.** Describing infrastructure in machine-readable files that a tool applies and that are kept in version control
+- **c.** Keeping version-controlled diagrams that document each network, server and DNS record in the infrastructure
+- **d.** Writing the application code that runs on servers and deploying it through an automated CI/CD pipeline
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ Diagrams are documentation, not code a tool can execute. IaC files are the actual executable source of truth for provisioning.
-- **b** ✅ IaC means infrastructure is described in code (definition files), so it can be stored in version control, peer reviewed, and applied consistently by a tool.
-- **c** ❌ A documented manual process is still manual. IaC replaces console clicks with executable definition files, removing the human from the repetitive steps.
-- **d** ❌ That describes application development. IaC is about describing the infrastructure itself (networks, VMs, DNS), not the apps that run on it.
+- **a** ❌ Versioning the instructions does not make the work code. A human still clicks through the console, so nothing is executed from the definition.
+- **b** ✅ IaC means the infrastructure is defined in executable definition files: a tool such as Terraform applies them, and because they are text they can be versioned and reviewed.
+- **c** ❌ Diagrams are documentation. No tool can execute them to create or change the infrastructure they describe.
+- **d** ❌ That is application delivery. IaC describes the infrastructure itself (networks, VMs, DNS), not the application code deployed onto it.
 
-**The concept.** Infrastructure as Code (IaC) is the practice of managing infrastructure through machine-readable definition files rather than manual processes or interactive consoles.
+**The concept.** Infrastructure as Code (IaC) is the practice of managing infrastructure through machine-readable definition files that a tool executes, instead of manual processes or interactive consoles.
 
-**Why this is correct.** The defining property of IaC is that infrastructure lives in files a tool can execute: Terraform reads HCL configuration and creates, updates, or destroys real resources to match it. Because the definitions are plain text, they gain everything source code has — version control history, code review, reuse, and repeatable automated execution. Manual console work with a runbook, diagrams, or the application code itself all lack that executable, versionable definition of the infrastructure.
+**Why this is correct.** The defining property of IaC is that the infrastructure lives in files a tool can execute: Terraform reads HCL configuration and creates, updates or destroys real resources to match it. Because the files are plain text they also gain everything source code has: history, review and repeatable runs. The tempting distractors also mention version control, but a versioned runbook is still a manual process and versioned diagrams are not executable, so neither is code that provisions anything.
 
 **How to reason it out**
 
-1. Ask whether the infrastructure is described in files a tool can execute — that is the core of IaC.
-2. Check that those files can be versioned and reviewed like any other code.
-3. Eliminate options that describe manual processes (console runbooks) or non-executable artifacts (diagrams, screenshots).
+1. Ask whether a tool executes the definition to build the infrastructure; that is the core of IaC.
+2. Notice that version control alone is not enough: runbooks and diagrams can be versioned too.
+3. Separate infrastructure from application code: deploying apps is CI/CD, not IaC.
 
-> **Exam tip:** IaC = infrastructure defined in executable, version-controllable definition files, not manual console work.
+> **Exam tip:** IaC = infrastructure defined in files a tool executes, not instructions or pictures for humans.
 
 </details>
 
@@ -47,34 +47,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Infrastructure as Code (IaC) with Terraform*
 
-**Your team keeps Terraform configuration in Git. An auditor asks how you know exactly what changed in the network layout three months ago and who approved it. Which advantage of IaC answers this directly?** Choose one.
+**Your team manages its network with Terraform. An auditor asks what changed in the network layout three months ago and who reviewed and approved that change. Which source answers both questions most directly?** Choose one.
 
-- **a.** Infrastructure definitions are versioned in source control, so every change has a commit history and review trail
-- **b.** Terraform state stores every historical version of the infrastructure forever
-- **c.** Terraform providers automatically generate compliance reports for auditors
-- **d.** Terraform is declarative, so the order of resource blocks in a file does not matter
+- **a.** The Git history and merged pull requests for the network configuration files in the repository
+- **b.** A terraform plan run against the network today, which lists the changes made since it was first built
+- **c.** The Terraform state file, which holds the network configuration as it stood after each earlier apply
+- **d.** The cloud provider's API audit log, which records each call that Terraform made against the network
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: a**
 
-- **a** ✅ Because IaC files live in Git, each change is a commit with an author, timestamp, diff, and (via pull requests) an approval record — exactly what the auditor needs.
-- **b** ❌ State reflects the current known infrastructure mapping; it is not a long-term change-history or approval log. Version control provides history.
-- **c** ❌ Providers translate configuration into API calls; they do not produce audit or compliance reports.
-- **d** ❌ Declarative ordering is real, but it explains how Terraform evaluates configuration, not how you audit historical changes and approvals.
+- **a** ✅ Because the network is defined as code in version control, each change is a commit with a diff, and the pull request records who reviewed and approved it.
+- **b** ❌ plan compares the configuration with the current infrastructure. It shows pending differences, not the history of past changes or who approved them.
+- **c** ❌ State records the current mapping of resources to real objects. It carries no reviewer or approval information, and a local state file keeps only the latest snapshot.
+- **d** ❌ An API audit log shows which identity (often a pipeline role) made each call, but nothing about who reviewed or approved the change before it was applied.
 
-**The concept.** A core advantage of IaC is versioning: infrastructure definitions in source control gain full change history, diffs, and review workflows.
+**The concept.** Versioning is a core IaC advantage: infrastructure definitions live in version control, so every change carries a diff, an author and a review trail.
 
-**Why this is correct.** When infrastructure is code in Git, the answer to "what changed, when, and who approved it" is the repository itself: commits show the exact diff to the network configuration, blame shows the author, and the pull-request record shows the review and approval. Neither Terraform's declarative model nor its state file provides an approval trail, and providers have no reporting role.
+**Why this is correct.** The auditor wants two things: what changed and who approved it. Git commits give the exact diff and date, and the merged pull request shows the reviewer and approval. The provider's audit log is the tempting alternative because it does show what changed, but it records the caller (usually the CI identity), not the human approval. State and plan describe the present, not the history of approvals.
 
 **How to reason it out**
 
-1. Identify what the auditor needs: historical diffs plus an approval record.
-2. Map that need to source control features — commit history, diffs, pull-request reviews.
-3. Recognize that state is a current-infrastructure mapping and providers are API translators, so neither satisfies an audit-history requirement.
+1. List both requirements: the content of the change, and who approved it.
+2. Check each source for the approval: only the pull request records a reviewer's sign-off.
+3. Remember that state and plan describe current versus desired infrastructure, not history.
 
-> **Exam tip:** Version-controlled configuration gives infrastructure the same auditable change history as application code.
+> **Exam tip:** Who changed what and who approved it lives in version control and pull requests, not in state or provider logs.
 
 </details>
 
@@ -86,34 +86,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform fundamentals*
 
-**A configuration needs the AWS provider from the public Terraform Registry. Which block correctly declares this requirement?** Choose one.
+**A configuration must depend on the AWS provider from the public Terraform Registry, held to the 5.x release line. Which block declares this?** Choose one.
 
-- **a.** provider "aws" { source = "hashicorp/aws", version = "~> 5.0" }
-- **b.** module "aws" { source = "hashicorp/aws", version = "~> 5.0" }
+- **a.** module "aws" { source = "hashicorp/aws", version = "~> 5.0", providers = { aws = aws } }
+- **b.** provider "aws" { source = "hashicorp/aws", version = "~> 5.0" }
 - **c.** terraform { required_providers { aws = { source = "hashicorp/aws", version = "~> 5.0" } } }
-- **d.** resource "terraform_provider" "aws" { source = "hashicorp/aws" }
+- **d.** terraform { required_version = "~> 5.0" provider "aws" { source = "hashicorp/aws" } }
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ A provider block configures the provider (region, credentials); source and version belong in required_providers, and modern versions of Terraform reject version arguments in provider blocks.
-- **b** ❌ A module block sources a Terraform module, not a provider plugin; hashicorp/aws is a provider address, not a module address.
-- **c** ✅ Provider requirements are declared in the required_providers block inside terraform {}, giving each provider a local name, a source address, and an optional version constraint.
-- **d** ❌ There is no terraform_provider resource type; providers are requirements declared in settings, not resources you create.
+- **a** ❌ A module block calls a Terraform module. hashicorp/aws is a provider source address, so this neither declares nor installs the provider plugin.
+- **b** ❌ A provider block configures a provider (region, credentials). Source belongs in required_providers, and the version argument in a provider block is deprecated in favour of required_providers.
+- **c** ✅ Provider dependencies are declared in required_providers inside the terraform block: a local name (aws), a source address and a version constraint.
+- **d** ❌ required_version constrains the Terraform CLI, not a provider, and a provider block cannot be nested inside the terraform block.
 
-**The concept.** Provider requirements — local name, source address, and version constraint — are declared in the required_providers block within the terraform settings block.
+**The concept.** Provider requirements (local name, source address, version constraint) are declared in the required_providers block inside the terraform settings block.
 
-**Why this is correct.** The required_providers block is where a configuration says which providers it depends on and where they come from: source "hashicorp/aws" means the aws provider in the hashicorp namespace of the public registry, and version "~> 5.0" constrains acceptable releases. The provider "aws" block is a different thing — it supplies configuration such as region — and is not where source or version live. Neither resource nor module blocks declare provider plugins.
+**Why this is correct.** required_providers is where a configuration states which provider plugins it needs and where they come from: source = "hashicorp/aws" is the aws provider in the hashicorp namespace of the public registry, and version = "~> 5.0" allows any 5.x release. The tempting near-twin puts the same arguments in a provider block, but that block only supplies settings such as region; its version argument is deprecated. required_version looks similar but constrains the Terraform CLI itself, and a module block sources modules, not plugins.
 
 **How to reason it out**
 
-1. Open a terraform {} settings block and add required_providers.
+1. Find the terraform settings block and its required_providers map.
 2. Give the provider a local name (aws) with source = "hashicorp/aws" and a version constraint.
-3. Configure the provider separately in a provider "aws" {} block (region, credentials), then run terraform init to install it.
+3. Configure connection settings separately in provider "aws" {}, then run terraform init to install the plugin.
 
-> **Exam tip:** required_providers declares source and version; the provider block only configures — never confuse the two.
+> **Exam tip:** required_providers declares which plugin and version; the provider block only says how to connect.
 
 </details>
 
@@ -125,11 +125,11 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform fundamentals*
 
-**After cloning a repository containing Terraform configuration that uses the aws and random providers, what must a developer run so the provider plugins are installed locally?** Choose one.
+**After cloning a repository whose configuration uses the aws and random providers, a developer needs the provider plugins downloaded into the working directory. Which command does this?** Choose one.
 
-- **a.** terraform plan -install-providers
-- **b.** npm install terraform-provider-aws terraform-provider-random
-- **c.** terraform providers install
+- **a.** terraform get
+- **b.** terraform providers
+- **c.** terraform refresh
 - **d.** terraform init
 
 <details>
@@ -137,22 +137,22 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 **Answer: d**
 
-- **a** ❌ plan has no provider-installation flag; it requires an already-initialized working directory and fails if providers are missing.
-- **b** ❌ Terraform providers are Go plugin binaries distributed via the Terraform Registry, not npm packages.
-- **c** ❌ terraform providers shows the provider requirement tree (and has subcommands like lock and mirror), but installation happens through init.
-- **d** ✅ init inspects the configuration's provider requirements, downloads the needed provider plugins into .terraform/, and verifies them against the dependency lock file.
+- **a** ❌ terraform get downloads and updates modules referenced by module blocks. It does not install provider plugins.
+- **b** ❌ terraform providers prints the provider requirement tree for the configuration. On its own it installs nothing.
+- **c** ❌ refresh updates state from real infrastructure and needs providers already installed; it never downloads plugins.
+- **d** ✅ init reads the provider requirements, downloads the selected plugins into .terraform/providers and records them in the dependency lock file.
 
-**The concept.** terraform init initializes a working directory: it installs required provider plugins, initializes the backend, and installs modules.
+**The concept.** terraform init is the command that installs provider plugins for a working directory; no other workflow command downloads them.
 
-**Why this is correct.** Providers are separate plugin binaries, not part of the terraform executable, so a freshly cloned configuration cannot plan or apply until init downloads the aws and random providers (into the .terraform directory) and checks them against .terraform.lock.hcl. The other commands either do not exist as written or, like plan, presuppose that init has already run.
+**Why this is correct.** init resolves each required provider against the registry (or the versions already recorded in .terraform.lock.hcl), downloads the plugins into .terraform/providers and verifies their checksums. terraform get is the tempting near-twin, but it only fetches modules. terraform providers just reports requirements, and refresh, plan and apply all expect an initialized directory and stop with a message telling you to run init.
 
 **How to reason it out**
 
-1. Clone the repository and change into the configuration directory.
-2. Run terraform init to install providers, modules, and initialize the backend.
-3. Proceed to terraform plan / apply once init completes successfully.
+1. Recognise the situation: a fresh clone has no .terraform directory.
+2. Recall which command installs providers: init (get handles modules only).
+3. Run terraform init before any plan, apply or refresh.
 
-> **Exam tip:** A working directory is unusable until terraform init has installed its providers — init always comes first.
+> **Exam tip:** Providers are installed by terraform init, into .terraform/providers; terraform get fetches modules only.
 
 </details>
 
@@ -203,12 +203,12 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Core Terraform workflow*
 
-**A new engineer clones a Terraform repository, changes into the directory, and runs terraform plan. The command fails with an error saying the backend has not been initialized and provider plugins are missing. Which command should the engineer run first?** Choose one.
+**A new engineer clones a Terraform repository, changes into the configuration directory, and runs terraform plan. The command fails, reporting that the required provider plugins are not installed and the state backend is not set up. Which command should the engineer run first?** Choose one.
 
 - **a.** terraform init
-- **b.** terraform validate
-- **c.** terraform apply -refresh-only
-- **d.** terraform refresh
+- **b.** terraform get
+- **c.** terraform refresh
+- **d.** terraform validate
 
 <details>
 <summary>Show answer and explanation</summary>
@@ -216,13 +216,13 @@ For many more, with the same explanation on every option, use the [Terraform 004
 **Answer: a**
 
 - **a** ✅ init prepares the working directory: it configures the backend, downloads the provider plugins the configuration requires, and installs any modules. It must be run before plan in a freshly cloned directory.
-- **b** ❌ validate checks configuration syntax and consistency, but it also requires an initialized working directory to load provider schemas - it would fail with a similar error here.
-- **c** ❌ A refresh-only apply reconciles state with real infrastructure, but like any state operation it requires the directory to be initialized first.
-- **d** ❌ refresh updates state to match real infrastructure. It cannot run without an initialized backend and providers, and it is not part of first-time setup.
+- **b** ❌ get downloads the modules declared in the configuration, but it never installs provider plugins or configures the backend, so plan would still fail.
+- **c** ❌ refresh updates state to match real infrastructure. It cannot run without an initialized backend and providers, and it is not part of first-time setup.
+- **d** ❌ validate checks configuration syntax and consistency, but it needs provider schemas from an initialized working directory, so it would fail with a similar error here.
 
 **The concept.** terraform init is the mandatory first step in any new or freshly cloned Terraform working directory. It initializes the backend, installs the required provider plugins into the .terraform directory, downloads modules, and creates or verifies the dependency lock file.
 
-**Why this is correct.** Both symptoms in the error - an uninitialized backend and missing provider plugins - are exactly what terraform init fixes. Plan, apply, validate, and refresh all depend on an initialized working directory, so none of them can substitute for init. Once init completes successfully, terraform plan will be able to load providers, read state through the backend, and produce an execution plan.
+**Why this is correct.** Both symptoms in the error - an uninitialized backend and missing provider plugins - are exactly what terraform init fixes. validate and refresh depend on an initialized working directory, and terraform get fetches modules only, so none of them can substitute for init. Once init completes, terraform plan can load providers, read state through the backend and produce an execution plan.
 
 **How to reason it out**
 
@@ -281,34 +281,35 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Core Terraform workflow*
 
-**You run terraform apply in an interactive terminal with no extra flags. What happens before any infrastructure is changed?** Choose one.
+**You run terraform apply with no arguments in an initialized working directory, from an interactive terminal. What does Terraform do before it changes any infrastructure?** Choose one.
 
-- **a.** Terraform creates a backup of all cloud resources before changing them
-- **b.** Terraform emails the plan to the configured approvers and waits
-- **c.** Terraform applies immediately because plan was already run earlier
-- **d.** Terraform shows the execution plan and waits for you to type yes to confirm
+- **a.** It refreshes state and starts applying, printing each change as it goes
+- **b.** It executes the plan produced by the most recent terraform plan run
+- **c.** It asks for approval solely when the plan destroys or replaces a resource
+- **d.** It computes a new plan, displays it, and waits for the word yes
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: d**
 
-- **a** ❌ Terraform backs up its state file locally in some cases, but it never snapshots or backs up the actual cloud resources.
-- **b** ❌ Terraform CLI has no email or approval-routing feature; approval workflows like that live in HCP Terraform or external CI systems.
-- **c** ❌ apply does not know or care about earlier plan runs; without a saved plan file it computes a fresh plan and still asks for confirmation.
-- **d** ✅ By default apply computes and displays a plan, then pauses at an interactive prompt; only an explicit yes lets it proceed.
+- **a** ❌ Apply does refresh as part of planning, but it does not start executing straight away: it shows the whole plan first and waits for approval.
+- **b** ❌ Terraform does not remember earlier plan runs. Only a saved plan file passed as an argument is executed as-is; a bare apply always computes a fresh plan.
+- **c** ❌ The approval prompt is not conditional on destructive actions. A bare apply asks for approval for any plan that contains changes, including pure additions.
+- **d** ✅ Correct. A bare apply runs the same planning step as terraform plan, prints the proposed actions, and pauses until you type the literal word yes.
 
-**The concept.** terraform apply is the execution step of the core workflow. Run without arguments, it generates an execution plan, prints it, and requires interactive confirmation - the literal word yes - before performing any actions.
+**The concept.** terraform apply is the execution step of the core workflow. Run without a saved plan file or -auto-approve, it generates a fresh execution plan, prints it, and requires interactive approval before performing any action.
 
-**Why this is correct.** The confirmation prompt is Terraform's built-in safety gate: it forces a human to see the proposed actions in the same session that will execute them. Nothing is changed until yes is entered; any other input aborts the run. Terraform does not remember earlier plan invocations (only a saved plan file passed as an argument changes this behavior), and it has no notion of emailing approvers or snapshotting cloud resources.
+**Why this is correct.** The approval prompt is the built-in safety gate: the person who approves sees the exact actions in the same session that will execute them, and nothing changes until yes is entered. The tempting misconceptions are that apply reuses an earlier terraform plan run (it does not - only a saved plan file passed as an argument is executed directly), that it asks only for destructive plans (it asks for any change), or that it begins executing while it prints (it plans fully first).
 
 **How to reason it out**
 
-1. Run terraform apply in the initialized working directory.
-2. Read the generated plan output shown in the terminal.
-3. Type yes at the prompt to execute, or anything else to abort.
+1. Recognise the invocation: no saved plan file and no -auto-approve.
+2. Apply therefore plans from scratch, exactly as terraform plan would.
+3. It prints the plan and stops at the approval prompt.
+4. Only the literal word yes lets it proceed; anything else cancels with no changes.
 
-> **Exam tip:** A bare terraform apply always plans first and waits for an explicit yes before changing anything.
+> **Exam tip:** A bare terraform apply always plans first, shows the plan, and waits for an explicit yes - for any change, not only deletions.
 
 </details>
 
@@ -320,34 +321,35 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Core Terraform workflow*
 
-**What is the primary purpose of terraform validate?** Choose one.
+**A developer wants a pre-commit check that catches a misspelled resource argument and a reference to an undeclared variable. The check must run in seconds and must not need cloud credentials or access to state. Which command fits?** Choose one.
 
-- **a.** To rewrite the configuration into the canonical formatting style
-- **b.** To apply pending changes after checking them for errors
-- **c.** To compare the state file with real infrastructure and report drift
-- **d.** To check that the configuration is syntactically valid and internally consistent, without contacting remote services
+- **a.** terraform fmt -check
+- **b.** terraform console
+- **c.** terraform plan -refresh=false
+- **d.** terraform validate
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: d**
 
-- **a** ❌ Canonical formatting is terraform fmt's job. validate checks correctness, not style.
-- **b** ❌ validate never changes infrastructure. Applying changes is what terraform apply does.
-- **c** ❌ Drift detection is the job of the refresh behavior in plan (for example terraform plan -refresh-only), not validate.
-- **d** ✅ validate confirms HCL syntax and internal consistency, such as attribute names and reference types, and it does not reach out to provider APIs or remote state.
+- **a** ❌ fmt -check only reports files that are not in canonical style. A misspelled argument or an undeclared variable reference is perfectly formattable, so it passes.
+- **b** ❌ console evaluates expressions interactively against the configuration and state; it is not a check of the whole configuration and it loads state, breaking the no-state requirement.
+- **c** ❌ Skipping refresh avoids reading real resources, but plan still configures the providers and reads state through the backend, so it needs credentials and state access - and it is slower.
+- **d** ✅ validate checks syntax and internal consistency against the provider schemas - unknown argument names and undeclared references are exactly what it reports - and it makes no remote calls, so no credentials or state are needed.
 
-**The concept.** terraform validate is a static check of the configuration in the current working directory. It verifies syntax and internal consistency - valid block structure, known argument names, and correct reference types - using provider schemas installed by init.
+**The concept.** terraform validate is a static check of the configuration in the working directory. It verifies syntax and internal consistency - valid block structure, known argument names, resolvable references and matching types - using the provider schemas installed by init, and it never contacts a remote service.
 
-**Why this is correct.** validate is deliberately offline: it needs no cloud credentials and makes no remote API calls, which makes it fast and safe to run in CI on every commit. It cannot detect drift because it never looks at state or real infrastructure, it cannot apply anything, and it does not reformat files. Its scope is purely whether the configuration itself is well-formed and coherent.
+**Why this is correct.** Both errors in the scenario are configuration-consistency problems, which is precisely validate's scope, and the constraints (fast, no credentials, no state) rule out plan, which configures providers and reads state even with -refresh=false. fmt -check is the tempting near-twin because it is also a fast CI gate, but it checks style only; console evaluates single expressions against state rather than checking the configuration.
 
 **How to reason it out**
 
-1. Run terraform init once so provider schemas are available locally.
-2. Run terraform validate to check syntax and internal consistency.
-3. Fix any reported errors, then proceed to terraform plan.
+1. Identify the kind of error: a misspelled argument and an undeclared reference are consistency errors, not style or infrastructure errors.
+2. Apply the constraints: no credentials and no state access rule out plan and console.
+3. Separate style from correctness: fmt checks layout, validate checks correctness.
+4. Choose terraform validate (after init has installed the provider schemas).
 
-> **Exam tip:** validate is an offline correctness check of the configuration - no credentials, no state, no infrastructure.
+> **Exam tip:** validate = offline correctness check (names, references, types); fmt = style; plan = needs providers and state.
 
 </details>
 
@@ -359,32 +361,32 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform configuration*
 
-**What is the fundamental difference between a resource block and a data block in a Terraform configuration?** Choose one.
+**What is the core difference between a resource block and a data block in a Terraform configuration?** Choose one.
 
-- **a.** A resource block can only be used with cloud providers, while a data block works with any provider.
-- **b.** A resource block creates and manages an infrastructure object, while a data block only reads information about an existing object that Terraform does not manage.
-- **c.** A resource block is evaluated only during terraform apply, while a data block is evaluated only during terraform plan.
-- **d.** A data block stores its results outside of state, while a resource block stores its attributes in state.
+- **a.** A resource block records its attributes in state; a data block keeps its query results out of state.
+- **b.** A resource block creates and manages an object; a data block only reads an existing object.
+- **c.** A resource block works with cloud providers only; a data block works with any kind of provider.
+- **d.** A resource block is evaluated only during apply; a data block is evaluated only during plan.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ Both resources and data sources are defined by providers of any kind, including local, random, and TLS providers, not just cloud platforms.
-- **b** ✅ Correct. Resources are objects Terraform creates, updates, and destroys; data sources are read-only lookups of objects managed elsewhere or provided by the platform.
-- **c** ❌ Both resources and data sources participate in both plan and apply. Data sources are typically read during plan (or apply when they depend on unknown values), not exclusively during plan.
-- **d** ❌ Data source results are also recorded in the state file so other expressions can reference them; both kinds of block appear in state.
+- **a** ❌ Data source results are also recorded in state so other expressions can reference them; the difference is that Terraform does not manage the underlying object.
+- **b** ✅ Correct. Terraform owns the lifecycle of a resource (create, update, destroy), while a data source is a read-only lookup of something managed elsewhere or published by the provider.
+- **c** ❌ Providers of every kind (random, tls, local, cloud platforms) can offer both resource types and data sources; the block type is not tied to the provider category.
+- **d** ❌ Both block types take part in plan and apply. Data sources are usually read during plan, but Terraform defers the read to apply when the data source depends on values not yet known.
 
-**The concept.** Resources declare infrastructure objects Terraform owns and manages through their full lifecycle. Data sources fetch information about objects that already exist so the configuration can reference them without managing them.
+**The concept.** Resources declare infrastructure objects Terraform owns through their whole lifecycle. Data sources fetch information about objects that already exist so the configuration can use it without managing those objects.
 
-**Why this is correct.** A resource block causes Terraform to create the object on the first apply and to update or destroy it on later runs, while a data block performs a read-only query and never modifies real infrastructure. The distractors describe plausible-sounding but wrong mechanics: data sources are read during plan or apply as needed, their results are stored in state, and both block types exist for every kind of provider.
+**Why this is correct.** A resource block makes Terraform create the object on the first apply and update or destroy it on later runs. A data block performs a read-only query and never changes real infrastructure. The other statements describe tempting but wrong mechanics: data sources are read during plan or apply as needed, their results are stored in state, and both block types are available from providers of any kind.
 
 **How to reason it out**
 
-1. Ask whether Terraform should own the object's lifecycle: if yes, use a resource block.
-2. If the object already exists and you only need its attributes, declare a data block instead.
-3. Reference the fetched attributes elsewhere in the configuration, remembering that data sources never change real infrastructure.
+1. Ask whether Terraform should own the object's lifecycle: if yes, it is a resource.
+2. If the object already exists and only its attributes are needed, it is a data source.
+3. Remember that both appear in state, and both are offered by providers of every kind.
 
 > **Exam tip:** resource = create and manage; data = read-only lookup of something Terraform does not manage.
 
@@ -398,34 +400,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform configuration*
 
-**A configuration contains the block: data "aws_ami" "ubuntu" { ... }. Which expression correctly references the AMI's id attribute from a resource?** Choose one.
+**A configuration declares data "aws_ami" "ubuntu" { ... } to look up an image. Which expression passes that image's id to the ami argument of an aws_instance resource?** Choose one.
 
-- **a.** var.aws_ami.ubuntu.id
-- **b.** aws_ami.ubuntu.id
+- **a.** aws_ami.ubuntu.id
+- **b.** data.ubuntu.id
 - **c.** data.aws_ami.ubuntu.id
-- **d.** local.aws_ami.ubuntu.id
+- **d.** data.aws_ami["ubuntu"].id
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ The var. prefix references input variables declared with variable blocks, not data sources.
-- **b** ❌ This is the address form for a managed resource. Data source references must be prefixed with data., so this address would refer to a resource "aws_ami" "ubuntu" block, which does not exist here.
-- **c** ✅ Correct. Data source attributes are referenced as data.TYPE.NAME.ATTRIBUTE, so data.aws_ami.ubuntu.id is the valid reference.
-- **d** ❌ The local. prefix references named values declared inside a locals block, not data sources.
+- **a** ❌ Without the data. prefix this addresses a managed resource of type aws_ami named ubuntu, which the configuration does not declare.
+- **b** ❌ The data source type is part of the address. Omitting aws_ami leaves Terraform unable to resolve the reference.
+- **c** ✅ Correct. Data sources are addressed as data.TYPE.NAME, followed by the attribute, here id.
+- **d** ❌ The name label is a plain address segment, not a map key. Bracket indexing applies to instances created with count or for_each, not to the block's name.
 
-**The concept.** Each kind of named value in Terraform has its own address prefix: managed resources have no prefix (TYPE.NAME), data sources use data., input variables use var., and local values use local.
+**The concept.** Every data source is addressed as data.TYPE.NAME.ATTRIBUTE, while a managed resource is addressed as TYPE.NAME.ATTRIBUTE with no prefix.
 
-**Why this is correct.** Because the block is a data source, its attributes are addressed as data.aws_ami.ubuntu.id. Dropping the data. prefix (option b) would point at a managed resource with the same type and name, which is a different object entirely. The var. and local. prefixes belong to input variables and locals and never address data sources.
+**Why this is correct.** The block is a data source, so its address starts with data., followed by the type label aws_ami and the name label ubuntu, then the attribute id. Dropping the prefix points at a non-existent managed resource, dropping the type breaks the address, and treating the name as a bracketed key confuses the name label with instance keys from for_each.
 
 **How to reason it out**
 
-1. Identify the block kind: data "aws_ami" "ubuntu" is a data source.
-2. Apply the data source address form: data.TYPE.NAME.
-3. Append the attribute you need: data.aws_ami.ubuntu.id.
+1. Identify the block type: data, so the address needs the data. prefix.
+2. Append both labels in order: type aws_ami, then name ubuntu.
+3. Append the attribute: .id.
 
-> **Exam tip:** Resources have no prefix, data sources use data., variables use var., and locals use local.
+> **Exam tip:** Managed resources: TYPE.NAME.attr. Data sources: data.TYPE.NAME.attr.
 
 </details>
 
@@ -437,11 +439,11 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform configuration*
 
-**Which expression sets instance_type to "m5.large" when var.environment equals "prod" and "t3.micro" otherwise?** Choose one.
+**Which expression sets instance_type to "m5.large" when var.environment is "prod" and to "t3.micro" for every other environment?** Choose one.
 
-- **a.** instance_type = when var.environment == "prod" then "m5.large" else "t3.micro"
-- **b.** instance_type = if(var.environment == "prod", "m5.large", "t3.micro")
-- **c.** instance_type = ternary(var.environment, "prod", "m5.large", "t3.micro")
+- **a.** instance_type = var.environment == "prod" : "m5.large" ? "t3.micro"
+- **b.** instance_type = var.environment = "prod" ? "m5.large" : "t3.micro"
+- **c.** instance_type = var.environment != "prod" ? "m5.large" : "t3.micro"
 - **d.** instance_type = var.environment == "prod" ? "m5.large" : "t3.micro"
 
 <details>
@@ -449,22 +451,22 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 **Answer: d**
 
-- **a** ❌ HCL has no when/then/else expression keywords; this syntax comes from other languages and is invalid in Terraform.
-- **b** ❌ There is no built-in if() function in Terraform. Conditional logic in expressions uses the ternary condition ? a : b form.
-- **c** ❌ ternary() is not a real Terraform function. The conditional operator is built into the expression syntax, not provided as a function.
-- **d** ✅ Correct. Terraform's conditional expression uses the form condition ? true_value : false_value.
+- **a** ❌ The : and ? are swapped. The condition is followed by ? and the true value, then : and the false value.
+- **b** ❌ A single = is not a comparison operator in HCL; equality is tested with ==, so this expression is a syntax error.
+- **c** ❌ Valid syntax, but the comparison is inverted: prod gets t3.micro and every other environment gets m5.large.
+- **d** ✅ Correct. The condition uses ==, then ? with the value for true, then : with the value for false.
 
-**The concept.** Terraform supports conditional values through the ternary conditional expression: condition ? value_if_true : value_if_false. Both result values should be of compatible types.
+**The concept.** Terraform's conditional expression is condition ? true_val : false_val. The condition must be a boolean expression (comparisons use == and !=), and both result values must convert to a common type.
 
-**Why this is correct.** Option d uses the only conditional syntax HCL provides, comparing the variable and selecting between the two instance types. The distractors invent an if() function, borrow when/then/else keywords from other languages, and fabricate a ternary() function, none of which exist in Terraform.
+**Why this is correct.** Only the expression with == followed by ? "m5.large" : "t3.micro" both parses and returns the right value for each case. A single = is not a comparison in HCL, swapping ? and : breaks the grammar, and != is valid syntax that returns the two values the wrong way round.
 
 **How to reason it out**
 
-1. Write the boolean condition first: var.environment == "prod".
-2. Follow it with ? and the value used when the condition is true.
-3. Follow with : and the value used when the condition is false, keeping both branches type-compatible.
+1. Write the boolean test with a comparison operator: var.environment == "prod".
+2. Put ? and the value wanted when the test is true.
+3. Put : and the value wanted when the test is false, keeping both values the same type.
 
-> **Exam tip:** Conditionals in Terraform are always condition ? a : b; there is no if() or ternary() function.
+> **Exam tip:** condition ? value_if_true : value_if_false, with == for equality.
 
 </details>
 
@@ -476,34 +478,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform configuration*
 
-**An aws_subnet resource sets vpc_id = aws_vpc.main.id. What effect does this expression have on Terraform's execution order?** Choose one.
+**An aws_subnet resource sets vpc_id = aws_vpc.main.id, and the configuration contains no depends_on arguments. Which statement describes how Terraform orders the creation of the two resources?** Choose one.
 
-- **a.** Terraform infers an implicit dependency, so the VPC is created before the subnet without any extra configuration.
-- **b.** The expression only copies the value at plan time and has no effect on ordering.
-- **c.** None; you must also add depends_on = [aws_vpc.main] to guarantee the VPC is created first.
-- **d.** Terraform creates both resources in parallel and retries the subnet until the VPC exists.
+- **a.** VPC first, then subnet: the reference gives the subnet an implicit dependency.
+- **b.** Both in parallel: the provider retries the subnet until the VPC ID exists.
+- **c.** Both in parallel: Terraform orders resources by depends_on, which is absent.
+- **d.** VPC first, then subnet: Terraform creates resources in the order of the file.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: a**
 
-- **a** ✅ Correct. Referencing aws_vpc.main.id creates an implicit dependency in the resource graph, so Terraform orders the VPC before the subnet automatically.
-- **b** ❌ References to resource attributes are exactly how Terraform learns ordering. They are not mere value copies; they are edges in the dependency graph.
-- **c** ❌ depends_on is unnecessary here. The attribute reference already establishes the dependency, and adding depends_on for a dependency that is visible through references is redundant.
-- **d** ❌ Terraform does not use a retry loop to resolve ordering. It builds a dependency graph from references and creates dependencies first; only independent resources run in parallel.
+- **a** ✅ Correct. Any expression that refers to another resource adds an edge to the dependency graph, so the VPC is created before the subnet (and destroyed after it).
+- **b** ❌ Terraform does not rely on provider retries for ordering. It waits for the VPC because the subnet's argument needs the VPC's id value.
+- **c** ❌ depends_on is only for dependencies Terraform cannot see in an expression. A direct attribute reference is already visible in the graph.
+- **d** ❌ The order is right but the reason is wrong. Terraform ignores the order of blocks in files; ordering comes only from the dependency graph.
 
-**The concept.** Terraform builds a dependency graph from expression references. When one resource's argument references another resource's attribute, Terraform infers an implicit dependency and orders operations accordingly.
+**The concept.** Referencing one resource's attribute from another resource creates an implicit dependency in Terraform's graph, which controls the order of create and destroy operations.
 
-**Why this is correct.** The reference aws_vpc.main.id is itself the dependency declaration, so Terraform guarantees the VPC exists before creating the subnet with no depends_on needed. Option c reflects the common misconception that depends_on is always required, option d invents a retry mechanism Terraform does not use, and option b ignores that references are how the graph is built.
+**Why this is correct.** The subnet's vpc_id argument needs aws_vpc.main.id, so Terraform must create the VPC first. This implicit dependency is the preferred way to express ordering. The tempting near-twin gets the order right for the wrong reason: block order in .tf files has no effect, and Terraform runs independent resources in parallel regardless of where they are written.
 
 **How to reason it out**
 
-1. Write the natural attribute reference (aws_vpc.main.id) wherever a value from another resource is needed.
-2. Let Terraform derive the dependency graph from those references during plan.
-3. Reserve depends_on for hidden dependencies that no reference expresses.
+1. Look for an expression in one resource that references another resource.
+2. A reference means an edge in the dependency graph: the referenced object is created first and destroyed last.
+3. Reserve depends_on for dependencies no expression reveals.
 
-> **Exam tip:** Attribute references create implicit dependencies; depends_on is only for dependencies references cannot express.
+> **Exam tip:** A reference is a dependency: Terraform orders by the graph, never by file order.
 
 </details>
 
@@ -515,35 +517,35 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform modules*
 
-**A configuration contains a module block with source = "modules/network", and the module code exists in a modules/network folder next to the root configuration. terraform init fails with an error about not finding the module in the Terraform Registry. Why?** Choose one.
+**A root configuration keeps module code in a modules/network directory beside its own .tf files and calls it with source = "modules/network". terraform init fails, reporting an invalid module source address. What change fixes the configuration?** Choose one.
 
-- **a.** Local module paths must begin with ./ or ../, so Terraform interpreted modules/network as a registry address instead of a local directory.
-- **b.** Terraform only supports local modules when the directory is named exactly modules/local.
-- **c.** The module directory must first be published to the registry before it can be referenced.
-- **d.** Local modules must be declared with the path argument instead of source.
+- **a.** Change the source value to "./modules/network".
+- **b.** Change the source value to "/modules/network".
+- **c.** Move the directory to .terraform/modules/network.
+- **d.** Run terraform get before running terraform init.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: a**
 
-- **a** ✅ Correct. A source that does not start with ./ or ../ is parsed as a remote address. modules/network looks like an incomplete registry path, so init tries the registry and fails. Changing it to ./modules/network fixes it.
-- **b** ❌ Terraform imposes no naming convention on local module directories. Any relative path starting with ./ or ../ works.
-- **c** ❌ Publishing is never required for local modules. Local paths are referenced in place directly from disk.
-- **d** ❌ There is no path argument on module blocks. The source argument is used for every module source type, including local directories.
+- **a** ✅ Correct. A local path source must begin with ./ or ../. With the prefix, Terraform loads the directory in place relative to the calling module.
+- **b** ❌ A leading slash makes this an absolute filesystem path, which points at /modules/network at the root of the disk, not the directory beside the configuration.
+- **c** ❌ .terraform/modules is the cache Terraform manages for installed remote modules. Moving code there does not change how the source string is parsed, and init can overwrite that cache.
+- **d** ❌ terraform get runs the same module-installation step as init, so it fails on the same source string. The problem is the address, not the command.
 
-**The concept.** Terraform decides how to fetch a module purely from the shape of the source string. Anything that does not begin with ./ or ../ is treated as a remote source, and a bare two-part path resembles a registry address.
+**The concept.** Terraform decides how to obtain a module from the shape of the source string. Only strings that begin with ./ or ../ are treated as relative local paths; anything else is parsed as a remote address such as a registry module.
 
-**Why this is correct.** The prefix ./ or ../ is what marks a source as a local filesystem path. Without it, modules/network is sent to the registry resolver, which fails because it is not a valid namespace/name/provider address. There is no path argument (b), no required directory name (c), and no publishing requirement for local code (d).
+**Why this is correct.** Without the ./ prefix, modules/network does not match the local-path form, so Terraform tries to parse it as a remote address and fails. Adding ./ is the whole fix. A leading slash turns it into an absolute path to a different location, the .terraform/modules directory is a cache rather than a source location, and terraform get performs the same installation step and hits the same error.
 
 **How to reason it out**
 
-1. Terraform reads the source string and checks whether it starts with ./ or ../.
-2. Since modules/network has no such prefix, Terraform parses it as a remote registry address.
-3. The registry lookup fails because the string is not a valid registry module path.
-4. Rewriting the source as ./modules/network makes Terraform load the directory from local disk.
+1. Read the source string and check whether it starts with ./ or ../.
+2. Recognise that an unprefixed path is parsed as a remote address, not a folder.
+3. Add the ./ prefix so the path resolves relative to the calling module.
+4. Re-run terraform init, which now loads the directory in place.
 
-> **Exam tip:** Local module sources must start with ./ or ../ or Terraform will treat them as remote addresses.
+> **Exam tip:** Local module sources must start with ./ or ../; without the prefix Terraform treats the string as a remote address.
 
 </details>
 
@@ -555,35 +557,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform modules*
 
-**A module block uses source = "terraform-aws-modules/vpc/aws". What do the three parts of this address represent?** Choose one.
+**A module block sets source = "terraform-aws-modules/vpc/aws". What do the three slash-separated parts of this address identify?** Choose one.
 
-- **a.** A local folder hierarchy relative to the root module
-- **b.** A GitHub owner, repository, and branch name
-- **c.** The namespace, module name, and target provider on the public Terraform Registry
-- **d.** Organization, region, and cloud account for the module
+- **a.** The organization, cloud region and account that publish the module
+- **b.** The parent folder, subfolder and directory name of a local module copy
+- **c.** The registry namespace, module name and target provider of the module
+- **d.** The GitHub owner, repository name and branch that hold the module
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ Local paths must begin with ./ or ../. A bare three-part path is always parsed as a registry address, not a directory.
-- **b** ❌ GitHub sources use github.com/owner/repo shorthand or git:: URLs, and branches are selected with ?ref=, not a third path segment.
-- **c** ✅ Correct. The public registry shorthand is namespace/name/provider: terraform-aws-modules is the publishing namespace, vpc is the module name, and aws is the provider the module targets.
-- **d** ❌ Registry addresses carry no region or account information. Those are configured through provider configuration and input variables, not the module source.
+- **a** ❌ Registry addresses carry no region or account. A module can be called from any region; the region comes from the provider configuration.
+- **b** ❌ A local path must begin with ./ or ../. A string without that prefix is never read as a folder on disk.
+- **c** ✅ Correct. Public registry addresses take the form NAMESPACE/NAME/PROVIDER: here namespace terraform-aws-modules, module vpc, provider aws.
+- **d** ❌ This is not a Git address. GitHub sources use github.com/OWNER/REPO, and a branch would be selected with ?ref=, not a path segment.
 
-**The concept.** The public Terraform Registry uses a fixed three-part address format for modules: namespace/name/provider. A private registry adds a hostname in front, giving hostname/namespace/name/provider.
+**The concept.** A Terraform Registry module source has the form NAMESPACE/NAME/PROVIDER. A private registry or HCP Terraform adds a hostname in front: HOSTNAME/NAMESPACE/NAME/PROVIDER.
 
-**Why this is correct.** terraform-aws-modules/vpc/aws resolves on registry.terraform.io to the vpc module published under the terraform-aws-modules namespace for the aws provider. It is not a Git reference (c), carries no cloud account or region data (a), and is not a filesystem path (d).
+**Why this is correct.** terraform-aws-modules is the publishing namespace, vpc is the module name and aws is the main provider the module targets. Registry addresses describe neither cloud regions or accounts nor Git owners and branches, and a local folder would need a ./ or ../ prefix to be read from disk.
 
 **How to reason it out**
 
-1. Terraform sees a source with no ./ or ../ prefix and no protocol, so it tries registry resolution.
-2. The three segments are matched as namespace, module name, and provider.
-3. The registry returns the list of published versions, and Terraform selects one according to the version argument.
-4. terraform init downloads the selected version into .terraform/modules.
+1. Notice the address has three parts and no prefix such as ./, git:: or a URL scheme.
+2. Match it to the public registry form NAMESPACE/NAME/PROVIDER.
+3. Read off namespace terraform-aws-modules, name vpc, provider aws.
 
-> **Exam tip:** Public registry module addresses are namespace/name/provider; a private registry prefixes a hostname.
+> **Exam tip:** Public registry module addresses are NAMESPACE/NAME/PROVIDER; a private registry prefixes a hostname.
 
 </details>
 
@@ -595,35 +596,35 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform modules*
 
-**You add a brand new module block referencing a registry module to an already-initialized working directory. Which command must you run before terraform plan will succeed?** Choose one.
+**You add a module block that calls a public registry module to a working directory that was initialized last week. Which command must you run before terraform plan can succeed?** Choose one.
 
-- **a.** terraform apply, which installs missing modules automatically before applying
-- **b.** terraform validate, which fetches modules while checking syntax
-- **c.** terraform init, so the new module is downloaded and installed
-- **d.** terraform get -update=false is the only command that can install modules
+- **a.** terraform validate
+- **b.** terraform providers lock
+- **c.** terraform init
+- **d.** terraform refresh
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ Neither plan nor apply installs modules. They both fail with an error asking you to run terraform init if a referenced module is missing.
-- **b** ❌ validate checks configuration validity but does not download modules. It also fails if required modules have not been installed by init.
-- **c** ✅ Correct. Adding or changing a module block requires re-running terraform init, which installs the module into .terraform/modules. Until then, plan fails telling you the module is not installed.
-- **d** ❌ terraform get exists and can install modules, but it is not the only or the recommended way. terraform init installs modules as part of initialization, so claiming get is the only option is wrong.
+- **a** ❌ validate checks the configuration but does not download anything; it also needs the module installed before it can check the call.
+- **b** ❌ This command records provider checksums in .terraform.lock.hcl. It does not handle modules at all.
+- **c** ✅ Correct. init installs the new module into .terraform/modules. Until it is installed, plan stops and reports that the module is not installed.
+- **d** ❌ refresh updates state from real infrastructure. It does not install modules, and it needs an installed configuration to run.
 
-**The concept.** terraform init is responsible for installing everything a configuration depends on: backend setup, provider plugins, and child modules. Module installation happens only during init (or the older terraform get).
+**The concept.** Terraform installs module code during terraform init. Any new module block, or a change to an existing source or version, needs init to run again before plan or apply.
 
-**Why this is correct.** A newly referenced module does not exist in .terraform/modules yet, and plan refuses to run until it is installed. terraform init performs that installation. apply and validate never fetch modules (c, d), and while terraform get can install modules, it is not the sole mechanism (a).
+**Why this is correct.** Initialization from last week installed only the modules that existed then. The new call has no code in .terraform/modules, so plan refuses to run until init installs it. validate and refresh both depend on installed modules rather than installing them, and providers lock deals only with provider checksums.
 
 **How to reason it out**
 
-1. Add the module block with its source and any version constraint.
-2. Run terraform init so Terraform resolves and downloads the module into .terraform/modules.
-3. Run terraform plan, which can now load the installed module code.
-4. Repeat init whenever a module source or version constraint changes.
+1. Note that the change is a newly added module block.
+2. Remember that modules are installed only during initialization.
+3. Run terraform init to download the module into .terraform/modules.
+4. Run terraform plan, which can now load the module.
 
-> **Exam tip:** Every time you add or change a module block, run terraform init before plan.
+> **Exam tip:** Add or change a module block, then run terraform init before plan.
 
 </details>
 
@@ -635,34 +636,35 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform state management*
 
-**A developer runs terraform init in a new configuration directory that contains no backend block at all. Where will Terraform store the state for this working directory?** Choose one.
+**A developer built a configuration with no backend block, and the repository's .gitignore excludes *.tfstate files. A second engineer clones the repository, runs terraform init and terraform plan, and the plan proposes creating every resource that already exists. Why?** Choose one.
 
-- **a.** In the .terraform.lock.hcl file alongside the provider checksums
-- **b.** In HCP Terraform, which Terraform uses automatically whenever no backend is declared
-- **c.** In memory only, so the state is discarded when the command finishes
-- **d.** In a terraform.tfstate file on the local disk, using the default local backend
+- **a.** The state is held in HCP Terraform, and the second engineer has not run terraform login
+- **b.** The state is in .terraform.lock.hcl, which terraform init regenerated on the new clone
+- **c.** The state is in .terraform/terraform.tfstate, which terraform init recreated empty
+- **d.** The state is in a file on the original author's laptop, which the clone never received
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: d**
 
-- **a** ❌ .terraform.lock.hcl is the dependency lock file that records provider versions and checksums. It never contains resource state.
-- **b** ❌ HCP Terraform (the cloud or remote backend) is only used when it is explicitly configured with a cloud block or backend block. It is never selected automatically.
-- **c** ❌ Terraform always persists state between runs. Without persisted state it could not map configuration to real resources on the next plan or apply.
-- **d** ✅ When no backend is configured, Terraform uses the local backend, which writes state to a terraform.tfstate file in the working directory.
+- **a** ❌ HCP Terraform is used only when a cloud block (or remote backend) is configured. With no backend block nothing is sent to HCP Terraform, so logging in would change nothing.
+- **b** ❌ The dependency lock file records provider versions and checksums only. It never contains resource state.
+- **c** ❌ .terraform/terraform.tfstate caches backend settings (used when a remote backend is configured); it is not where the local backend keeps state. The local backend's state sits beside the .tf files as terraform.tfstate.
+- **d** ✅ Correct. With no backend block Terraform uses the local backend, which writes terraform.tfstate into the working directory. That file was never committed, so the clone starts with empty state and plans to create everything.
 
-**The concept.** Terraform must persist state somewhere, and the component responsible for storing and retrieving state is the backend. If a configuration declares no backend, Terraform falls back to the built-in local backend.
+**The concept.** With no backend or cloud block, Terraform uses the local backend. State is a terraform.tfstate file in the working directory on one machine, which is why local state cannot be shared across a team.
 
-**Why this is correct.** The local backend is the default. It stores state as a JSON file named terraform.tfstate in the working directory (and keeps a terraform.tfstate.backup of the previous version). HCP Terraform and remote backends are only used when explicitly configured, state is never memory-only, and the dependency lock file is unrelated to state.
+**Why this is correct.** The local backend keeps state only on the disk where Terraform ran. Because *.tfstate is ignored by Git, the second engineer's clone has no state, so Terraform believes nothing exists and plans to create every resource (which would collide with or duplicate the real objects). HCP Terraform is never used implicitly, and neither .terraform nor the lock file holds resource state.
 
 **How to reason it out**
 
-1. Run terraform init in a directory with no backend or cloud block.
-2. Terraform initializes the default local backend.
-3. After the first apply, inspect the directory and find terraform.tfstate holding the resource records.
+1. Notice that no backend or cloud block is configured, so the local backend is in effect.
+2. Recall that the local backend writes terraform.tfstate into the working directory.
+3. Note that the file is excluded from Git, so the clone has no state at all.
+4. With empty state, every resource in the configuration looks new to Terraform.
 
-> **Exam tip:** No backend block means the local backend: state lives in terraform.tfstate on local disk.
+> **Exam tip:** Local backend state lives in one working directory on one machine; a teammate's clone does not see it.
 
 </details>
 
@@ -674,34 +676,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Terraform state management*
 
-**Why does Terraform automatically lock the state during operations that can write to it, such as terraform apply?** Choose one.
+**Terraform takes a lock on the state before running terraform apply against a backend that supports it. Which problem does this lock prevent?** Choose one.
 
-- **a.** To stop other team members from reading outputs while an apply is running
-- **b.** To prevent two operations from writing state at the same time, which could corrupt the state or lose updates
-- **c.** To throttle requests to the provider API so cloud rate limits are not exceeded
-- **d.** To encrypt the state file while sensitive values are being written to it
+- **a.** Provider API calls going over the cloud platform's request limits
+- **b.** Two runs writing the same state at once and leaving it corrupted
+- **c.** Teammates reading the configuration's outputs while an apply runs
+- **d.** Sensitive values being written to the state file without encryption
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ Locking guards against concurrent writes, not reads. Reading outputs from state is not what the lock is designed to prevent.
-- **b** ✅ Locking makes state writes mutually exclusive. If two applies ran concurrently against the same state, their writes could interleave and corrupt the file or silently overwrite each other's changes.
-- **c** ❌ Provider API concurrency is controlled by options like -parallelism, not by state locking. The lock protects the state file, not the cloud APIs.
-- **d** ❌ Locking has nothing to do with encryption. Encryption at rest is a property of the storage service behind the backend, not of the lock.
+- **a** ❌ API throttling is handled by providers and by -parallelism, not by state locking.
+- **b** ✅ Correct. The lock makes a second run that wants to write the same state wait or fail, so concurrent writes cannot interleave, lose updates or corrupt the file.
+- **c** ❌ Reading state (for example terraform output or a terraform_remote_state lookup) is not what the lock is for; it guards against concurrent writers.
+- **d** ❌ Locking has nothing to do with encryption. Encryption at rest is a property of the storage behind the backend (for example an encrypted bucket).
 
-**The concept.** State locking is Terraform's protection against concurrent modification of the same state. Whenever an operation could write state, Terraform acquires a lock first and releases it when the operation completes.
+**The concept.** State locking: before any operation that could write state, Terraform acquires a lock from the backend and holds it until the operation finishes. Locking is automatic on backends that support it.
 
-**Why this is correct.** Two simultaneous writers are the classic way to corrupt a shared file: partial writes and lost updates. The lock serializes write operations so only one plan or apply can modify state at a time. The distractors describe encryption, read access, and API throttling, none of which is the purpose of the lock.
+**Why this is correct.** If two applies wrote the same state at the same time, one could overwrite the other's records, leaving resources Terraform no longer tracks or a corrupted file. The lock serialises writers: a second run fails with a lock error (or waits, with -lock-timeout). It does not encrypt state, block readers or throttle API calls.
 
 **How to reason it out**
 
-1. Engineer A starts terraform apply, and Terraform acquires the state lock.
-2. Engineer B starts an apply against the same state and is blocked with a lock error instead of writing concurrently.
-3. Engineer A's apply finishes, the lock is released, and Engineer B can retry safely.
+1. Identify what an apply does to state: it writes it.
+2. Ask what goes wrong if two writers act at once: interleaved writes and lost updates.
+3. Match that risk to the lock, which admits one writer at a time.
 
-> **Exam tip:** State locking exists to serialize writes so concurrent operations cannot corrupt the shared state.
+> **Exam tip:** State locking stops concurrent writes to the same state; it is automatic on supporting backends.
 
 </details>
 
@@ -713,34 +715,35 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *Maintain infrastructure with Terraform*
 
-**An engineer wants to see a list of every resource address currently tracked in the Terraform state for a workspace. Which command should they run?** Choose one.
+**An engineer wants to see the address of every resource Terraform currently tracks in a workspace, without any attribute values. Which command prints exactly this?** Choose one.
 
-- **a.** terraform resources
+- **a.** terraform output
 - **b.** terraform state list
-- **c.** terraform output
-- **d.** terraform state show
+- **c.** terraform state show
+- **d.** terraform show
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ terraform resources is not a real Terraform subcommand; there is no such command in the CLI.
-- **b** ✅ terraform state list prints the address of every resource tracked in the current state, one per line, which is exactly what is needed here.
-- **c** ❌ terraform output prints the root module's output values, not the resources tracked in state.
-- **d** ❌ terraform state show requires a single resource address as an argument and prints that one resource's attributes; it does not list all resources.
+- **a** ❌ terraform output prints the root module's output values, not the resources tracked in state.
+- **b** ✅ terraform state list prints one resource address per line for everything recorded in state, and no attributes.
+- **c** ❌ terraform state show needs a single resource address and prints that one resource's attributes; it does not enumerate resources.
+- **d** ❌ terraform show renders the whole state with every attribute of every resource, far more than the addresses alone.
 
-**The concept.** Terraform provides a family of terraform state subcommands for inspecting and manipulating state. The simplest inspection command is terraform state list, which enumerates every resource address recorded in state.
+**The concept.** Terraform has several read-only state inspection commands that differ in scope: addresses only, one resource in detail, the whole state, or just outputs.
 
-**Why this is correct.** terraform state list is the purpose-built command for enumerating tracked resources. It reads the current state (local or remote) and prints one resource address per line, such as aws_instance.web or module.vpc.aws_subnet.private[0]. terraform state show goes one level deeper for a single address, while terraform output only covers output values, and terraform resources does not exist.
+**Why this is correct.** terraform state list is the address-only view: it reads state through the configured backend and prints entries such as aws_instance.web or module.vpc.aws_subnet.private[0]. terraform show is the tempting near-twin, but it dumps every attribute of every resource. terraform state show zooms into one address, and terraform output only covers declared outputs.
 
 **How to reason it out**
 
-1. Run terraform state list to print every resource address tracked in the workspace state.
-2. Optionally pass a filter address, for example terraform state list module.vpc, to narrow the listing to one module.
-3. Use terraform state show ADDRESS afterwards to inspect the full attributes of any single resource from the list.
+1. Identify what the engineer needs: addresses, not attribute values.
+2. Match the scope: all resources, addresses only, points to terraform state list.
+3. Rule out terraform show (whole state with attributes) and terraform state show (one resource).
+4. Rule out terraform output, which reads output values rather than resources.
 
-> **Exam tip:** terraform state list enumerates all tracked resource addresses; terraform state show inspects one of them in detail.
+> **Exam tip:** Addresses only: terraform state list. One resource in detail: terraform state show ADDRESS. Everything: terraform show.
 
 </details>
 
@@ -752,35 +755,34 @@ For many more, with the same explanation on every option, use the [Terraform 004
 
 *HCP Terraform*
 
-**A developer wants to connect an existing Terraform configuration to HCP Terraform so that state is stored remotely and runs execute on HashiCorp's managed platform. Which configuration change accomplishes this?** Choose one.
+**A developer wants an existing Terraform configuration to keep its state in an HCP Terraform workspace and run plans remotely, using HashiCorp's currently recommended integration. Which change achieves this?** Choose one.
 
-- **a.** Set the environment variable TF_REMOTE=true before running terraform apply
-- **b.** Add a backend "s3" block pointing at an HCP Terraform bucket
-- **c.** Add a cloud {} block inside the terraform block specifying the organization and workspace, then run terraform init
-- **d.** Add a provider "hcp" block with the workspace name
+- **a.** Add a backend "remote" block naming the organization and workspace, then run terraform apply directly
+- **b.** Add a cloud block naming the organization and workspace, then run terraform apply directly
+- **c.** Add a cloud block naming the organization and workspace, then run terraform init
+- **d.** Add a backend "remote" block naming the organization and workspace, then run terraform init
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ There is no TF_REMOTE environment variable in Terraform. Connecting to HCP Terraform requires explicit configuration in the terraform block, not an environment toggle.
-- **b** ❌ The s3 backend stores state in Amazon S3, not in HCP Terraform. HCP Terraform is not addressed as an S3 bucket, and an s3 backend gives you no remote execution.
-- **c** ✅ The cloud {} block is the current way to integrate the Terraform CLI with HCP Terraform. It names the organization and workspace, and terraform init connects the working directory to that workspace for remote state and remote runs.
-- **d** ❌ Provider blocks configure infrastructure providers, not where Terraform stores state or executes runs. The HCP provider manages HashiCorp Cloud Platform resources; it does not connect the CLI to HCP Terraform workspaces.
+- **a** ❌ Wrong on both counts: the remote backend is the legacy integration that the cloud block replaced, and any backend or cloud block change needs terraform init before apply will run.
+- **b** ❌ The block is right but the step is wrong: after adding or changing a cloud block the working directory must be re-initialized, so apply stops and asks for terraform init first.
+- **c** ✅ Correct. The cloud block inside the terraform block is the recommended integration, and terraform init connects the directory to the workspace, offering to migrate existing local state.
+- **d** ❌ The remote backend still works, but it is the legacy integration. The cloud block replaced it as the recommended method, so this breaks the stated constraint.
 
-**The concept.** The Terraform CLI integrates with HCP Terraform through the cloud {} block nested inside the terraform block. This block identifies the target organization and workspace (or workspace tags), and after terraform init the working directory uses HCP Terraform for remote state storage and remote run execution. The older backend "remote" block does the same job and is still supported, but cloud {} is the current recommended syntax.
+**The concept.** The Terraform CLI connects to HCP Terraform through a cloud block nested in the terraform block. It names the organization and the workspace (by name or tags). It replaced the older backend "remote" block as the recommended integration.
 
-**Why this is correct.** Adding a cloud {} block with the organization and workspace, then re-running terraform init, is exactly how a configuration is attached to HCP Terraform. Init detects the block, prompts to migrate any existing local state, and from then on plans and applies are remote operations. The s3 backend targets AWS storage, TF_REMOTE does not exist, and provider blocks have nothing to do with state or execution location.
+**Why this is correct.** Two choices are in play: which block (legacy backend "remote" or the cloud block) and which command comes next. The stem asks for the recommended integration, which is the cloud block. The block alone is not enough: adding or changing backend or cloud configuration requires terraform init, which connects the directory to the workspace and offers to migrate local state; running apply first stops with an initialization-required error.
 
 **How to reason it out**
 
-1. Add a cloud {} block inside the terraform block with the organization name and a workspaces setting.
-2. Authenticate the CLI with terraform login (or a stored API token).
-3. Run terraform init; Terraform offers to migrate existing local state into the HCP Terraform workspace.
-4. Subsequent terraform plan and terraform apply commands execute remotely with output streamed to your terminal.
+1. Pick the integration: the cloud block in the terraform block is recommended; backend "remote" is legacy.
+2. Pick the next command: any change to backend or cloud settings needs terraform init.
+3. terraform init connects the directory and offers to migrate existing local state.
 
-> **Exam tip:** Use a cloud {} block plus terraform init to connect a configuration to HCP Terraform for remote state and remote runs.
+> **Exam tip:** cloud block + terraform init is the recommended way to attach a configuration to HCP Terraform.
 
 </details>
 

@@ -39,16 +39,16 @@ terraform plan -generate-config-out=generated.tf
 
 - Terraform reads the real object and writes a best-effort resource block for each target that has no configuration. The file must not already exist.
 - Treat the generated code as a draft. Remove computed or redundant attributes, swap literals for variables and references, then plan until clean and apply.
-- **Trap:** import blocks with `-generate-config-out` are the *only* way Terraform writes configuration for you. The `terraform import` command never does.
+- **Trap:** import blocks with `-generate-config-out` are the _only_ way Terraform writes configuration for you. The `terraform import` command never does.
 - **Inspecting state:** each of these is read-only and works the same against local or remote state.
 
-| Question | Command |
-|---|---|
-| What is Terraform managing here? | `terraform state list` (addresses only; filter by address or `-id=`) |
-| What ID, IP or ARN did this one resource get? | `terraform state show ADDRESS` |
-| Show the whole state, or a saved plan | `terraform show` / `terraform show tfplan` |
-| Machine-readable state or plan | `terraform show -json [tfplan]` |
-| Values the root module declared as outputs | `terraform output` |
+| Question                                      | Command                                                              |
+| --------------------------------------------- | -------------------------------------------------------------------- |
+| What is Terraform managing here?              | `terraform state list` (addresses only; filter by address or `-id=`) |
+| What ID, IP or ARN did this one resource get? | `terraform state show ADDRESS`                                       |
+| Show the whole state, or a saved plan         | `terraform show` / `terraform show tfplan`                           |
+| Machine-readable state or plan                | `terraform show -json [tfplan]`                                      |
+| Values the root module declared as outputs    | `terraform output`                                                   |
 
 ```sh
 terraform state list module.network
@@ -60,13 +60,13 @@ terraform output -json
 - **Sensitive outputs:** the plain listing hides them. Naming the output on the command line, or adding `-json`, reveals it. State holds it in plain text either way.
 - **Verbose logging:** set the `TF_LOG` environment variable. There is no CLI flag for it. Logs go to stderr.
 
-| Level | Verbosity |
-|---|---|
+| Level   | Verbosity                                                        |
+| ------- | ---------------------------------------------------------------- |
 | `TRACE` | Most: internal calls, provider RPCs, API request/response detail |
-| `DEBUG` | Detailed diagnostics with less noise |
-| `INFO` | High-level progress |
-| `WARN` | Possible problems |
-| `ERROR` | Errors only |
+| `DEBUG` | Detailed diagnostics with less noise                             |
+| `INFO`  | High-level progress                                              |
+| `WARN`  | Possible problems                                                |
+| `ERROR` | Errors only                                                      |
 
 - **Two details that get tested:**
   - Any value that is not a recognized level is treated as `TRACE`.

@@ -6,12 +6,12 @@ This domain is about the command loop: write, plan, apply, with `init` and `vali
 
 - **The loop:** Write HCL → Plan (preview the diff) → Apply (make it real). Repeat it for every change. `init` runs once per working directory and again when dependencies change. `validate` can run any time after `init`.
 
-| Command | Job | Touches real infrastructure? |
-|---|---|---|
-| `terraform init` | Configure backend, install providers and modules, write lock file | No |
-| `terraform validate` | Syntax and internal consistency | No, and it contacts no API |
-| `terraform plan` | Compare config with state and propose actions | Read-only refresh |
-| `terraform apply` | Execute and record results in state | Yes |
+| Command              | Job                                                               | Touches real infrastructure? |
+| -------------------- | ----------------------------------------------------------------- | ---------------------------- |
+| `terraform init`     | Configure backend, install providers and modules, write lock file | No                           |
+| `terraform validate` | Syntax and internal consistency                                   | No, and it contacts no API   |
+| `terraform plan`     | Compare config with state and propose actions                     | Read-only refresh            |
+| `terraform apply`    | Execute and record results in state                               | Yes                          |
 
 - **Scenario → command:** fresh clone, new provider, new or changed `module` block, or changed backend → `init`. "Preview" → `plan`. "Make it happen" → `apply`.
 - **`init` puts things in two places:**
@@ -19,13 +19,13 @@ This domain is about the command loop: write, plan, apply, with `init` and `vali
   - `.terraform.lock.hcl` holds the chosen provider versions and checksums. Commit it. It records providers only, not modules.
 - `init` is safe to rerun. If dependencies are out of date, `plan` fails and asks for `init`.
 
-| `init` flag | Use when |
-|---|---|
-| `-upgrade` | Move providers and modules to the newest versions the constraints allow, and rewrite the lock file |
+| `init` flag           | Use when                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `-upgrade`            | Move providers and modules to the newest versions the constraints allow, and rewrite the lock file            |
 | `-backend-config=...` | Supply backend settings at init time (key=value pairs or a file), because backend blocks cannot use variables |
-| `-migrate-state` | The backend changed and existing state must be copied to the new one |
-| `-reconfigure` | The backend changed and you want the new config without migrating anything |
-| `-backend=false` | CI job that only needs `validate` and has no backend credentials |
+| `-migrate-state`      | The backend changed and existing state must be copied to the new one                                          |
+| `-reconfigure`        | The backend changed and you want the new config without migrating anything                                    |
+| `-backend=false`      | CI job that only needs `validate` and has no backend credentials                                              |
 
 - **`validate`:**
   - Checks that HCL parses, argument names exist, references resolve and types match.
@@ -36,13 +36,13 @@ This domain is about the command loop: write, plan, apply, with `init` and `vali
 - **`plan` never writes.** It refreshes Terraform's picture of real objects in memory, diffs that against the configuration and proposes the smallest set of create, update and destroy actions. Neither infrastructure nor the state file changes.
 - Unknown-until-created values appear as `(known after apply)`.
 
-| Plan symbol | Meaning |
-|---|---|
-| `+` | Create |
-| `~` | Update in place |
-| `-` | Destroy |
-| `-/+` | Replace (destroy, then create). The argument responsible is annotated "forces replacement" |
-| `<=` | Data source read during apply |
+| Plan symbol | Meaning                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| `+`         | Create                                                                                     |
+| `~`         | Update in place                                                                            |
+| `-`         | Destroy                                                                                    |
+| `-/+`       | Replace (destroy, then create). The argument responsible is annotated "forces replacement" |
+| `<=`        | Data source read during apply                                                              |
 
 - In the summary line, each replacement counts once as an add and once as a destroy. Look for unexpected `-` and `-/+` lines before approving.
 - **`plan` flags:**
@@ -77,13 +77,13 @@ terraform apply tfplan         # runs exactly these actions, with no prompt
   - Lower the limit for APIs that throttle. Raise it for large graphs of independent resources.
 - **Destroying:**
 
-| Task | Command |
-|---|---|
-| Tear down everything in state | `terraform destroy` (same as `terraform apply -destroy`) |
-| Preview a teardown | `terraform plan -destroy` |
-| Save a teardown for later | `terraform plan -destroy -out=tfplan`, then `terraform apply tfplan` |
-| Remove one resource in an emergency | `terraform destroy -target=aws_instance.web` |
-| Remove a resource for good | Delete it from configuration and run a normal `apply` |
+| Task                                | Command                                                              |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| Tear down everything in state       | `terraform destroy` (same as `terraform apply -destroy`)             |
+| Preview a teardown                  | `terraform plan -destroy`                                            |
+| Save a teardown for later           | `terraform plan -destroy -out=tfplan`, then `terraform apply tfplan` |
+| Remove one resource in an emergency | `terraform destroy -target=aws_instance.web`                         |
+| Remove a resource for good          | Delete it from configuration and run a normal `apply`                |
 
 - Destroy runs in reverse dependency order: instance, then subnet, then VPC. It ignores anything Terraform doesn't manage.
 - **`-target`** accepts resource addresses and module paths (`module.network`) and can be repeated.

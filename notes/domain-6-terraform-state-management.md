@@ -14,13 +14,13 @@ This domain covers where state lives (backends), how concurrent runs are kept ap
   - It stops two concurrent runs from corrupting state.
   - A command that finds the lock taken stops with an error showing the lock ID.
 
-| Backend | Locks via |
-|---|---|
-| `local` | Lock on the file on disk |
-| `s3` | Native lock file with `use_lockfile = true` (the DynamoDB table method is deprecated) |
-| `gcs` | Built in, no extra setting |
-| `azurerm` | Blob lease |
-| `kubernetes`, `consul`, `pg`, `remote` / HCP Terraform | Supported |
+| Backend                                                | Locks via                                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `local`                                                | Lock on the file on disk                                                              |
+| `s3`                                                   | Native lock file with `use_lockfile = true` (the DynamoDB table method is deprecated) |
+| `gcs`                                                  | Built in, no extra setting                                                            |
+| `azurerm`                                              | Blob lease                                                                            |
+| `kubernetes`, `consul`, `pg`, `remote` / HCP Terraform | Supported                                                                             |
 
 ```sh
 terraform apply -lock-timeout=5m   # keep retrying the lock for 5 minutes
@@ -73,29 +73,29 @@ data "terraform_remote_state" "dns" {
 ```
 
 - It cannot see resources, or nested module outputs that were never re-exported.
-- The consumer needs read access to the *entire* state, secrets included. A provider data source that looks up the same object (for example by tag) is often the more tightly scoped choice.
+- The consumer needs read access to the _entire_ state, secrets included. A provider data source that looks up the same object (for example by tag) is often the more tightly scoped choice.
 - **Drift** = real infrastructure no longer matches what state recorded, for example after a console resize or a manual rule deletion.
   - Terraform finds drift by refreshing, which reads the real objects through the provider.
   - A normal `plan` refreshes in memory and shows drift as planned changes, without saving the refreshed data to state.
 
-| Goal | Command |
-|---|---|
-| See drift only, change nothing | `terraform plan -refresh-only` |
-| Accept drift into state, touch no infrastructure | `terraform apply -refresh-only` |
-| Push infrastructure back to the configuration | `terraform apply` |
-| (Deprecated) rewrite state without review | `terraform refresh` (behaves like `apply -refresh-only -auto-approve`) |
+| Goal                                             | Command                                                                |
+| ------------------------------------------------ | ---------------------------------------------------------------------- |
+| See drift only, change nothing                   | `terraform plan -refresh-only`                                         |
+| Accept drift into state, touch no infrastructure | `terraform apply -refresh-only`                                        |
+| Push infrastructure back to the configuration    | `terraform apply`                                                      |
+| (Deprecated) rewrite state without review        | `terraform refresh` (behaves like `apply -refresh-only -auto-approve`) |
 
 - **Drift decision:** revert with a normal apply, or keep the manual change by updating the config and running a refresh-only apply.
 
-| State command | Effect |
-|---|---|
-| `terraform state list` | All tracked addresses |
-| `terraform state show ADDR` | Every attribute of one resource |
-| `terraform state mv SRC DST` | Rename an address, with no destroy |
-| `terraform state rm ADDR` | Stop tracking. The real object keeps running |
+| State command                   | Effect                                                           |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `terraform state list`          | All tracked addresses                                            |
+| `terraform state show ADDR`     | Every attribute of one resource                                  |
+| `terraform state mv SRC DST`    | Rename an address, with no destroy                               |
+| `terraform state rm ADDR`       | Stop tracking. The real object keeps running                     |
 | `terraform state pull` / `push` | Download raw state / upload it (push is risky and rarely needed) |
-| `terraform apply -replace=ADDR` | Plan and perform destroy-then-create of one resource |
-| `terraform taint ADDR` | Deprecated. Use `-replace` |
+| `terraform apply -replace=ADDR` | Plan and perform destroy-then-create of one resource             |
+| `terraform taint ADDR`          | Deprecated. Use `-replace`                                       |
 
 - **Deprecation pairs:** `taint` → `-replace`, `refresh` → `-refresh-only`.
 - **Configuration-based alternatives to state commands:** a `moved` block captures an address change in code (replacing `state mv`). A `removed` block (1.7+) drops a resource from state through a reviewed plan (instead of `state rm`).

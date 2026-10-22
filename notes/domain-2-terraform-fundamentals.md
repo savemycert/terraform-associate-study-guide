@@ -8,14 +8,14 @@ This domain covers how Terraform finds, installs, pins and configures providers,
 - **Read the provider from the type prefix:** `aws_instance` → `aws`, `azurerm_resource_group` → `azurerm`, `google_compute_instance` → `google`, `random_pet` → `random`.
 - **Registry tiers:** official (maintained by HashiCorp), partner (maintained by the vendor) and community. Providers are released separately from Terraform, so a new cloud feature needs only a new provider release.
 
-| Task | Where / command |
-|---|---|
-| Declare which plugins and versions | `required_providers` inside `terraform {}` |
-| Constrain the Terraform CLI version | `required_version` inside `terraform {}` |
-| Say how to connect (region, project, endpoint) | `provider "aws" { ... }` block |
-| Download plugins | `terraform init` → `.terraform/providers` |
-| Move to newer allowed versions | `terraform init -upgrade` |
-| Record hashes for other OS/CPU platforms | `terraform providers lock -platform=...` |
+| Task                                           | Where / command                            |
+| ---------------------------------------------- | ------------------------------------------ |
+| Declare which plugins and versions             | `required_providers` inside `terraform {}` |
+| Constrain the Terraform CLI version            | `required_version` inside `terraform {}`   |
+| Say how to connect (region, project, endpoint) | `provider "aws" { ... }` block             |
+| Download plugins                               | `terraform init` → `.terraform/providers`  |
+| Move to newer allowed versions                 | `terraform init -upgrade`                  |
+| Record hashes for other OS/CPU platforms       | `terraform providers lock -platform=...`   |
 
 ```hcl
 terraform {

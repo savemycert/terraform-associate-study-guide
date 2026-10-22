@@ -31,7 +31,7 @@ Maintained by [SaveMyCert](https://www.savemycert.com/?utm_source=github&utm_med
 | Questions | ~57 |
 | Time limit | 60 min |
 | Passing score | Pass / fail |
-| Format | Multiple choice & multiple answer |
+| Format | True/false, multiple choice & multiple answer |
 | Exam fee | $70.50 |
 | Valid for | 2 years |
 
@@ -97,7 +97,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   <br>Installing and versioning Terraform providers; describing how Terraform uses providers; writing configuration using multiple providers; explaining how Terraform uses and manages state.
   - 📖 Lesson: [Terraform Providers, Version Constraints, and State Basics](https://www.savemycert.com/revision/terraform-associate/terraform-providers-configuration-state/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
   - Must know: Providers are plugins that map resource types to platform API calls; Terraform core makes no cloud API calls itself
-  - Must know: required_providers (inside the terraform block) pins each provider's source and version; hashicorp/aws is shorthand for registry.terraform.io/hashicorp/aws
+  - Must know: required_providers (inside the terraform block) declares each provider's source and version; an undeclared provider is assumed to be hashicorp/, so non-HashiCorp providers must be declared
 
 ### Domain 3: Core Terraform workflow
 
@@ -109,12 +109,12 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   <br>Describing the Terraform workflow; initializing a working directory; validating a configuration; generating and reviewing an execution plan.
   - 📖 Lesson: [Terraform init, validate, and plan: the core workflow explained](https://www.savemycert.com/revision/terraform-associate/terraform-core-workflow-init-plan-apply/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
   - Must know: The core workflow is Write, Plan, Apply — plan previews changes as a diff, apply executes them, and the loop repeats for every change.
-  - Must know: terraform init must run first in any new or cloned directory, and again whenever providers, modules, or the backend configuration change; it is always safe to rerun.
+  - Must know: terraform init must run first in any new or cloned directory, and again when providers, modules (source or version) or the backend change — not when a provider argument like region or a resource argument changes. It creates no infrastructure and, with the local backend, no state file.
 - [ ] **Applying, destroying, and formatting configuration**
   <br>Applying changes to infrastructure; destroying Terraform-managed infrastructure; applying formatting and style adjustments to a configuration.
   - 📖 Lesson: [terraform apply, destroy, and fmt: executing and maintaining changes](https://www.savemycert.com/revision/terraform-associate/terraform-apply-destroy-fmt/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
-  - Must know: terraform apply is the only core-workflow command that changes infrastructure: it plans, waits for you to type yes, executes in dependency order, and records results in state while holding the state lock.
-  - Must know: Apply skips the approval prompt in exactly two cases: -auto-approve, or applying a saved plan file that was already reviewed at plan time.
+  - Must know: terraform apply is the only core-workflow command that changes infrastructure: it plans, waits for the literal word yes, executes in dependency order, and records results in state while holding the state lock. An empty plan finishes without a prompt.
+  - Must know: Apply skips the approval prompt in exactly two cases: -auto-approve, or applying a saved plan file. -input=false (or TF_INPUT=0) disables prompts, so a bare apply fails; TF_IN_AUTOMATION only adjusts output.
 
 ### Domain 4: Terraform configuration
 
@@ -130,7 +130,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 - [ ] **Expressions, functions, dependencies, and sensitive data**
   <br>Writing dynamic configuration using expressions and functions; defining resource dependencies; validating configuration using custom conditions; best practices for managing sensitive data, including secrets management with Vault.
   - 📖 Lesson: [Terraform Expressions, Functions, Dependencies, and Sensitive Data](https://www.savemycert.com/revision/terraform-associate/terraform-expressions-functions-dependencies-vault/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
-  - Must know: The conditional expression is condition ? true_val : false_val; for expressions build lists with brackets and maps with braces, with an optional if filter.
+  - Must know: The conditional is condition ? true_val : false_val; null means "argument not set", so cond ? value : null makes an argument optional, but count needs a number (cond ? 1 : 0).
   - Must know: Splat (resource[*].attribute) works on count-created lists; for_each-created resources form a map, so use values() or a for expression.
 
 ### Domain 5: Terraform modules
@@ -143,7 +143,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   <br>Explaining how Terraform sources modules; describing variable scope within modules; using modules in configuration; managing module versions.
   - 📖 Lesson: [Terraform Modules: Sourcing, Using, and Versioning Explained](https://www.savemycert.com/revision/terraform-associate/terraform-modules-sourcing-versioning/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
   - Must know: A module is a container for multiple resources used together; the directory where you run Terraform is the root module, and anything called via a module block is a child module.
-  - Must know: The source argument is required, must be a literal string, and its format selects the install method: local paths start with ./ or ../, registry sources use NAMESPACE/NAME/PROVIDER, and Git, HTTP, S3, and GCS each have their own address forms.
+  - Must know: The source argument is required and must be known at init: a literal string on Terraform 1.12 (1.15+ also allows locals and const variables, never ordinary variables or resource attributes). To pick a module per environment, use separate module blocks gated by count.
 
 ### Domain 6: Terraform state management
 
@@ -154,8 +154,8 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 - [ ] **Backends, state locking, remote state, and drift**
   <br>Describing the local backend; describing state locking; configuring remote state using the backend block; managing resource drift and Terraform state.
   - 📖 Lesson: [Terraform State: Backends, Locking, Remote State, and Drift](https://www.savemycert.com/revision/terraform-associate/terraform-state-backends-locking-drift/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
-  - Must know: The local backend is the default: state lives in terraform.tfstate in the working directory, with terraform.tfstate.backup as the previous version - workable solo, unshareable for teams.
-  - Must know: State locking is automatic on supporting backends (local, s3, gcs, azurerm, kubernetes, consul, pg, remote); -lock-timeout waits for a lock, -lock=false skips it, and force-unlock LOCK_ID is strictly a last resort.
+  - Must know: The local backend is the default: state lives in terraform.tfstate in the working directory (previous version in terraform.tfstate.backup), not in .terraform/ - and a fresh clone without the uncommitted state file has no state at all.
+  - Must know: plan, apply, destroy, import and state-writing commands take the lock automatically; terraform_remote_state reads do not.
 
 ### Domain 7: Maintain infrastructure with Terraform
 
@@ -166,8 +166,8 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 - [ ] **Importing, inspecting state, and debugging**
   <br>Importing existing infrastructure into a Terraform workspace; using the CLI to inspect state; describing when and how to use verbose logging.
   - 📖 Lesson: [Terraform Import, State Inspection, and Debug Logging](https://www.savemycert.com/revision/terraform-associate/terraform-import-state-inspection-debugging/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
-  - Must know: terraform import ADDRESS ID updates state only and requires the resource block to exist in configuration first - it never generates or edits .tf files.
-  - Must know: Import IDs are provider-specific (instance ID, bucket name, resource path); check the provider docs for each resource type's expected format.
+  - Must know: terraform import ADDRESS ID writes state immediately and only state; ADDRESS must be a managed resource block that already exists, and ID is the provider-specific identifier its docs define - it never generates or edits .tf files.
+  - Must know: Import into count/for_each instances with addresses like aws_iam_role.svc["ci"] (single-quoted in a POSIX shell); the provider configuration used by the CLI import cannot depend on data sources or other resources.
 
 ### Domain 8: HCP Terraform
 
@@ -178,8 +178,8 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 - [ ] **HCP Terraform: workspaces, collaboration, and governance**
   <br>Using HCP Terraform to create infrastructure; describing collaboration and governance features; organizing and using HCP Terraform workspaces and projects; configuring and using HCP Terraform integration.
   - 📖 Lesson: [HCP Terraform: Workspaces, Collaboration, and Governance](https://www.savemycert.com/revision/terraform-associate/hcp-terraform-workspaces-collaboration-governance/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
-  - Must know: HCP Terraform (formerly Terraform Cloud) is HashiCorp's managed platform: remote runs, remote state with automatic locking, stored variables, and team governance; Terraform Enterprise is the self-hosted version.
-  - Must know: Integration is two steps: terraform login stores an API token in credentials.tfrc.json, and a cloud block (organization + workspaces name or tags) connects the configuration — then terraform init, which can migrate existing local state.
+  - Must know: HCP Terraform (formerly Terraform Cloud) is HashiCorp's managed platform: remote runs, versioned remote state with automatic locking, stored variables, and team governance; Terraform Enterprise is the self-hosted version.
+  - Must know: Integration: authenticate (terraform login interactively, TF_TOKEN_app_terraform_io in CI — never a token in the cloud block), add a cloud block (organization + workspace name or tags), then terraform init, which is required before plan or apply and can migrate local state.
 
 ## How to study for Terraform 004
 

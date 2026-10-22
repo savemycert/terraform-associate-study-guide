@@ -4,10 +4,10 @@ The largest domain covers HCL itself. Many questions show a snippet and ask what
 
 ## Resources, data sources, variables, and outputs
 
-| | `resource` | `data` |
-|---|---|---|
-| Effect | Creates, updates, destroys | Read-only lookup |
-| In state | Managed object | Cached read result |
+|           | `resource`                        | `data`                   |
+| --------- | --------------------------------- | ------------------------ |
+| Effect    | Creates, updates, destroys        | Read-only lookup         |
+| In state  | Managed object                    | Cached read result       |
 | Reference | `aws_instance.web.id` (no prefix) | `data.aws_ami.ubuntu.id` |
 
 - **Resource block:** labeled with a type and a local name, and no two blocks in a module may share both. Computed attributes such as `public_ip` can be read after creation.
@@ -48,7 +48,8 @@ variable "tier" {
   5. `-var` and `-var-file` on the command line, in the order given
 
   A `default` applies only when none of these supplies a value.
-- **Trap:** environment variables are the *weakest* source, not the strongest.
+
+- **Trap:** environment variables are the _weakest_ source, not the strongest.
 - **Auto-loading:** `terraform.tfvars` and `*.auto.tfvars` load on their own. Any other file, such as `prod.tfvars`, needs `-var-file`.
 - **Outputs:**
   - Root module outputs print after `apply` and can be read with `terraform output`.
@@ -57,14 +58,14 @@ variable "tier" {
 - **Redaction is not encryption.** The value is still in state, and `terraform output -raw NAME` or `-json` prints it.
 - **Types:**
 
-| Family | Type | Shape |
-|---|---|---|
-| Primitive | `string`, `number`, `bool` | Single value |
-| Collection | `list(T)` | Ordered, zero-indexed, duplicates allowed |
-| Collection | `set(T)` | Unordered, unique, no index access (`tolist` to index) |
-| Collection | `map(T)` | Keys to values of one type, `var.tags["team"]` |
-| Structural | `object({...})` | Named attributes, each with its own type |
-| Structural | `tuple([...])` | Fixed length, each position with its own type |
+| Family     | Type                       | Shape                                                  |
+| ---------- | -------------------------- | ------------------------------------------------------ |
+| Primitive  | `string`, `number`, `bool` | Single value                                           |
+| Collection | `list(T)`                  | Ordered, zero-indexed, duplicates allowed              |
+| Collection | `set(T)`                   | Unordered, unique, no index access (`tolist` to index) |
+| Collection | `map(T)`                   | Keys to values of one type, `var.tags["team"]`         |
+| Structural | `object({...})`            | Named attributes, each with its own type               |
+| Structural | `tuple([...])`             | Fixed length, each position with its own type          |
 
 - `optional(type, default)` lets callers omit an object attribute. `any` infers the type and gives up plan-time checking.
 - **Map vs object:** one value type vs named attributes of mixed types. **List vs tuple:** one element type vs a type per position.
@@ -89,15 +90,15 @@ lower_tags  = {for k, v in var.tags : k => lower(v)}
   - You **cannot write your own functions**. Only built-ins exist, plus functions a provider publishes under a `provider::` prefix.
   - Try functions out in `terraform console`.
 
-| Function | Returns |
-|---|---|
-| `lookup(map, key, default)` | The value, or the default when the key is missing |
-| `element(list, i)` | The item at `i`, wrapping past the end: `element(["a","b","c"], 4)` → `"b"` |
-| `length(x)` | Count of elements, or characters in a string |
-| `join(sep, list)` | A single string |
-| `cidrsubnet(prefix, newbits, netnum)` | `cidrsubnet("10.0.0.0/16", 8, 2)` → `"10.0.2.0/24"` |
-| `file(path)` | The file's raw contents |
-| `templatefile(path, vars)` | The file rendered as a template (cloud-init user data) |
+| Function                              | Returns                                                                     |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| `lookup(map, key, default)`           | The value, or the default when the key is missing                           |
+| `element(list, i)`                    | The item at `i`, wrapping past the end: `element(["a","b","c"], 4)` → `"b"` |
+| `length(x)`                           | Count of elements, or characters in a string                                |
+| `join(sep, list)`                     | A single string                                                             |
+| `cidrsubnet(prefix, newbits, netnum)` | `cidrsubnet("10.0.0.0/16", 8, 2)` → `"10.0.2.0/24"`                         |
+| `file(path)`                          | The file's raw contents                                                     |
+| `templatefile(path, vars)`            | The file rendered as a template (cloud-init user data)                      |
 
 - **`count` vs `for_each`:**
   - A single block takes `count` or `for_each`, not both.
@@ -112,12 +113,12 @@ lower_tags  = {for k, v in var.tags : k => lower(v)}
   - `depends_on = [aws_iam_role_policy.app]` is for hidden relationships that no argument reveals, such as software on an instance needing a policy attached before boot.
 - **Custom conditions:** each one pairs a `condition` with an `error_message`, and a failure stops the run.
 
-| Where | Block | Checks |
-|---|---|---|
-| `variable` | `validation` | Input values, as early as possible |
-| `lifecycle` of a resource, data source or output | `precondition` | An assumption before Terraform acts (for example, the AMI architecture) |
-| `lifecycle` | `postcondition` | A guarantee after the resource is planned or applied. It can use `self` |
-| Standalone | `check` | An ongoing assertion. A failure is only a warning |
+| Where                                            | Block           | Checks                                                                  |
+| ------------------------------------------------ | --------------- | ----------------------------------------------------------------------- |
+| `variable`                                       | `validation`    | Input values, as early as possible                                      |
+| `lifecycle` of a resource, data source or output | `precondition`  | An assumption before Terraform acts (for example, the AMI architecture) |
+| `lifecycle`                                      | `postcondition` | A guarantee after the resource is planned or applied. It can use `self` |
+| Standalone                                       | `check`         | An ongoing assertion. A failure is only a warning                       |
 
 - **Sensitive data:**
   - State and plan files store every value, including sensitive ones, in plain text. `sensitive` only hides values in CLI output.

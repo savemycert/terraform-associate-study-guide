@@ -204,7 +204,7 @@
 - **TF_LOG_CORE**: Sets the log level for Terraform core alone.
 - **TF_LOG_PATH**: The environment variable naming a file that enabled logs are appended to.
 - **TF_LOG_PROVIDER**: Sets the log level for provider plugins alone.
-- **TF_VAR_ environment variable**: A shell variable such as `TF_VAR_region` that sets an input value and has the lowest precedence of the value sources.
+- **TF_VAR\_ environment variable**: A shell variable such as `TF_VAR_region` that sets an input value and has the lowest precedence of the value sources.
 - **TRACE**: The most verbose log level, and the one used when `TF_LOG` holds an unrecognized value.
 
 ## U

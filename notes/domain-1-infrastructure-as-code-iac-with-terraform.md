@@ -16,13 +16,13 @@ resource "aws_instance" "web" {
 
 - **Five advantages to name** (often a pick-multiple question), matched to the symptom a stem describes:
 
-| Advantage | Symptom it fixes |
-|---|---|
-| Versioning | No record of who changed the firewall, or when |
-| Repeatability (idempotency) | Dev and prod have drifted apart |
-| Automation | Provisioning is limited by how fast someone can click |
-| Reduced human error | Console typos and skipped steps, caught by reviewing a plan first |
-| Self-service | Every request queues behind one ops team |
+| Advantage                   | Symptom it fixes                                                  |
+| --------------------------- | ----------------------------------------------------------------- |
+| Versioning                  | No record of who changed the firewall, or when                    |
+| Repeatability (idempotency) | Dev and prod have drifted apart                                   |
+| Automation                  | Provisioning is limited by how fast someone can click             |
+| Reduced human error         | Console typos and skipped steps, caught by reviewing a plan first |
+| Self-service                | Every request queues behind one ops team                          |
 
 - **Idempotency:** applying an unchanged configuration a second time does nothing. An imperative create script run twice gives you two servers or an error.
 - **Declarative vs imperative:**
@@ -32,7 +32,7 @@ resource "aws_instance" "web" {
   - Running a CLI command such as `apply` does not make Terraform imperative. The configuration is what declares the end state.
 - **Ordering is inferred.** When one block references another block's attribute, Terraform adds an edge to its dependency graph, orders the work from it, and runs independent resources in parallel.
 - **How multi-cloud works:** Terraform core parses configuration, builds the graph, plans and applies, and never calls a cloud API itself. Providers (`aws`, `azurerm`, `google`, ...) turn resource blocks into API calls, so resources from several clouds can share one configuration, one plan and one apply.
-- **The limit, which is tested:** the *workflow* is portable and the *configuration* is not. An `aws_instance` can never become an Azure VM. Moving clouds means rewriting resources with the other provider's types, while skills and tooling carry over.
+- **The limit, which is tested:** the _workflow_ is portable and the _configuration_ is not. An `aws_instance` can never become an Azure VM. Moving clouds means rewriting resources with the other provider's types, while skills and tooling carry over.
 - **Three phrases, one mechanism:**
   - Multi-cloud = several public clouds.
   - Hybrid cloud = cloud plus on-premises, for example `vsphere` next to `aws` in the same graph and state.
@@ -51,7 +51,7 @@ resource "aws_s3_bucket" "reports" {
   - Terraform leans immutable. A change that cannot be made in place, such as a new AMI, destroys the resource and creates a replacement.
   - Configuration management leans mutable, patching long-lived servers in place, which lets drift build up between machines that should match.
 - **Near-miss traps:**
-  - "IaC *eliminates* human error". Too absolute, because IaC only reduces it.
+  - "IaC _eliminates_ human error". Too absolute, because IaC only reduces it.
   - "Terraform replaces Ansible". False, because they manage different layers.
   - "Multi-cloud needs a separate tool or separate state for each cloud". False, because one configuration can hold several providers.
 

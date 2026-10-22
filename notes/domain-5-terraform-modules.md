@@ -11,16 +11,16 @@ This domain covers where module code comes from, how values cross the module bou
   - The same code can be either, depending on how it is called. HashiCorp recommends keeping the module tree shallow.
 - **`source` is mandatory and takes only a fixed string.** No variables are allowed, since `init` resolves sources before any expression is evaluated.
 
-| Source type | Example | `version` argument? |
-|---|---|---|
-| Local path | `./modules/network`, `../shared/vpc` | No (uses the code on disk) |
-| Public registry | `terraform-aws-modules/s3-bucket/aws` | Yes |
-| Private registry / HCP Terraform | `app.terraform.io/example-org/network/azurerm` | Yes |
-| GitHub shorthand | `github.com/example-org/terraform-dns` | Pin with `?ref=` instead |
-| Generic Git | `git::https://git.example.com/infra/dns.git?ref=v2.0.1` | Pin with `?ref=` instead |
-| HTTP archive | `https://downloads.example.com/dns-module.zip` | No |
-| S3 | `s3::https://s3-eu-west-1.amazonaws.com/bkt/vpc.zip` | No |
-| GCS | `gcs::https://www.googleapis.com/storage/v1/bkt/vpc.zip` | No |
+| Source type                      | Example                                                  | `version` argument?        |
+| -------------------------------- | -------------------------------------------------------- | -------------------------- |
+| Local path                       | `./modules/network`, `../shared/vpc`                     | No (uses the code on disk) |
+| Public registry                  | `terraform-aws-modules/s3-bucket/aws`                    | Yes                        |
+| Private registry / HCP Terraform | `app.terraform.io/example-org/network/azurerm`           | Yes                        |
+| GitHub shorthand                 | `github.com/example-org/terraform-dns`                   | Pin with `?ref=` instead   |
+| Generic Git                      | `git::https://git.example.com/infra/dns.git?ref=v2.0.1`  | Pin with `?ref=` instead   |
+| HTTP archive                     | `https://downloads.example.com/dns-module.zip`           | No                         |
+| S3                               | `s3::https://s3-eu-west-1.amazonaws.com/bkt/vpc.zip`     | No                         |
+| GCS                              | `gcs::https://www.googleapis.com/storage/v1/bkt/vpc.zip` | No                         |
 
 - **Source string rules:**
   - A local path must start with `./` or `../`. That prefix is what separates it from a registry address.
@@ -67,11 +67,11 @@ output "network_id" {        # root must re-export to surface it
   - An unpinned registry module installs whatever is newest at `init`, so a new major release can break a plan even though your code did not change.
   - The lock file doesn't record module versions, so the `version` constraint is the only thing holding a module steady.
 
-| Task | Command |
-|---|---|
-| Install modules (plus providers and backend) | `terraform init` → `.terraform/modules` |
-| Download modules only | `terraform get` |
-| Move to newer allowed versions | `terraform init -upgrade` or `terraform get -update` |
+| Task                                         | Command                                              |
+| -------------------------------------------- | ---------------------------------------------------- |
+| Install modules (plus providers and backend) | `terraform init` → `.terraform/modules`              |
+| Download modules only                        | `terraform get`                                      |
+| Move to newer allowed versions               | `terraform init -upgrade` or `terraform get -update` |
 
 - Rerun `init` after adding a module block or changing its `source` or `version`. Until you do, `plan` refuses to run.
 - **Trap:** plain `init` keeps the versions already installed. Only `-upgrade` / `-update` picks up newer releases.

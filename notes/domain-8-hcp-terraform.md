@@ -6,11 +6,11 @@ Objective 8 is new in the 004 exam. It covers HashiCorp's managed platform: remo
 
 - **Names:**
 
-| Product | What it is |
-|---|---|
-| HCP Terraform | Managed SaaS at `app.terraform.io`, formerly called **Terraform Cloud** |
-| Terraform Enterprise | The same application, self-hosted |
-| Terraform Community Edition | The open-source CLI alone |
+| Product                     | What it is                                                              |
+| --------------------------- | ----------------------------------------------------------------------- |
+| HCP Terraform               | Managed SaaS at `app.terraform.io`, formerly called **Terraform Cloud** |
+| Terraform Enterprise        | The same application, self-hosted                                       |
+| Terraform Community Edition | The open-source CLI alone                                               |
 
 - **Why teams use it:** it answers the questions the plain CLI leaves open.
   - State is stored centrally and locked during every run.
@@ -35,11 +35,11 @@ terraform {
 - **`cloud` block vs `remote` backend:** HashiCorp now recommends the `cloud` block (added in 1.1) over the legacy `remote` backend. It is not a backend, and a configuration can't contain both a `cloud` block and a `backend` block.
 - **Run triggers:**
 
-| Workflow | How it starts |
-|---|---|
-| CLI-driven | `terraform plan` / `apply` in your terminal. The config is uploaded, the run executes remotely, and output streams back to you |
+| Workflow   | How it starts                                                                                                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CLI-driven | `terraform plan` / `apply` in your terminal. The config is uploaded, the run executes remotely, and output streams back to you                                                  |
 | VCS-driven | A merge to the tracked branch starts a full run. Each pull request gets a **speculative plan**, which is a preview-only run that cannot be applied, reported back as a PR check |
-| API-driven | CI or other tooling creates runs through the API with a token |
+| API-driven | CI or other tooling creates runs through the API with a token                                                                                                                   |
 
 - **Execution modes:**
   - **Remote** (default): runs execute on HCP Terraform.
@@ -63,11 +63,11 @@ terraform {
   - **Private registry:** the organization's own registry of modules and providers, referenced like `source = "app.terraform.io/acme-corp/vpc/aws"` with a `version`. No-code modules let people who don't write Terraform deploy approved infrastructure from the UI.
 - **Governance:** **Sentinel** is policy as code. Policy sets are attached to workspaces and evaluated **after plan, before apply**.
 
-| Enforcement level | When the policy fails |
-|---|---|
-| Advisory | A warning is logged and the run continues |
-| Soft mandatory | The run is blocked, but an authorized user can override |
-| Hard mandatory | The run is blocked with no override |
+| Enforcement level | When the policy fails                                   |
+| ----------------- | ------------------------------------------------------- |
+| Advisory          | A warning is logged and the run continues               |
+| Soft mandatory    | The run is blocked, but an authorized user can override |
+| Hard mandatory    | The run is blocked with no override                     |
 
 - **Other governance features:**
   - **OPA** (Open Policy Agent) is supported as a second policy framework.
