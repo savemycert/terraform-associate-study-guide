@@ -143,7 +143,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   <br>Explaining how Terraform sources modules; describing variable scope within modules; using modules in configuration; managing module versions.
   - 📖 Lesson: [Terraform Modules: Sourcing, Using, and Versioning Explained](https://www.savemycert.com/revision/terraform-associate/terraform-modules-sourcing-versioning/?utm_source=github&utm_medium=readme&utm_campaign=terraform-associate-study-guide)
   - Must know: A module is a container for multiple resources used together; the directory where you run Terraform is the root module, and anything called via a module block is a child module.
-  - Must know: The source argument is required and must be known at init: a literal string on Terraform 1.12 (1.15+ also allows locals and const variables, never ordinary variables or resource attributes). To pick a module per environment, use separate module blocks gated by count.
+  - Must know: The source argument is required and must be known at init: a literal string on Terraform 1.12 (1.15+ also allows const variables and locals built from them, never ordinary variables or resource attributes). To pick a module per environment, use separate module blocks gated by count.
 
 ### Domain 6: Terraform state management
 
